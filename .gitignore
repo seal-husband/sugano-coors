@@ -1,0 +1,8 @@
+# Statcast data: MLB Advanced Media's, personal non-commercial use only -- not redistributed
+data/
+
+# result tables derived from it (regenerate with the scripts, see README)
+output/*.csv
+
+__pycache__/
+*.pyc
