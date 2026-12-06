@@ -44,7 +44,20 @@ Statcast（2025〜2026年、レギュラーシーズン約130万球）で検証�
 ## データ
 
 Statcast（MLB Advanced Media）は再配布しないので `data/` と派生の結果表（`output/*.csv`）は含めない。
-次の順に作る（`src/` で実行。pybaseball で日単位に取得する。一括取得は途中の壊れた応答で全体が落ちる）。
+
+**statcast-data がある場合（おすすめ）**：Statcast を取得し直さず、手元の statcast-data（シーズンごとの全投球）から
+切り出す。statcast-data をこのリポジトリの隣に clone するか、環境変数 `STATCAST_DATA` でその `data/` を指定する。
+
+```
+cd src
+python from_statcast_data.py        # data/statcast_2025・2026・2026_through_0902・sugano_2026.parquet
+python ddd_persistent_outperformers.py   # data/era_xera_panel.parquet（Savant の xERA。statcast-data には入っていない）
+```
+
+statcast-data にはオープン戦（`game_type` S）が入っていないが、分析はレギュラーシーズン（R）だけを使うので対象の球は同じ。
+Savant は一部の値（`delta_run_exp` など）を後から更新するので、元の実行と数値が少し変わることがある。
+
+**Savant から取得する場合**：次の順に作る（`src/` で実行。pybaseball で日単位に取得する。一括取得は途中の壊れた応答で全体が落ちる）。
 
 ```
 cd src
