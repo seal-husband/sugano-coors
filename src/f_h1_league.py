@@ -52,9 +52,9 @@ for lab, t in {"COL":pa[pa.coors], "他":pa[~pa.coors]}.items():
     e,o = t[t["no_on"]], t[~t["no_on"]]
     print(f"  {lab}: 走者なしwOBA={e['woba_value'].sum()/e['woba_denom'].sum():.4f} 走者ありwOBA={o['woba_value'].sum()/o['woba_denom'].sum():.4f}")
 # 走者を1人置いたときの追加失点期待(delta_run_exp ベース)
-w = df[df["events"].eq("walk")]
+w = pa[pa["events"].eq("walk")]
 print(f"  四球1個の平均run value: COL={w[w.coors]['delta_run_exp'].mean():+.4f} (n={len(w[w.coors])}) / 他={w[~w.coors]['delta_run_exp'].mean():+.4f} (n={len(w[~w.coors])})")
-hrv = df[df["events"].eq("home_run")]
+hrv = pa[pa["events"].eq("home_run")]
 print(f"  本塁打1本の平均run value: COL={hrv[hrv.coors]['delta_run_exp'].mean():+.4f} / 他={hrv[~hrv.coors]['delta_run_exp'].mean():+.4f}")
 
 print("\n=== 菅野: クアーズと他球場での球種構成の違い(適応しているか) ===")
