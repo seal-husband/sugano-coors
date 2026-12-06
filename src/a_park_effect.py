@@ -40,7 +40,8 @@ b = bip[(bip["launch_angle"].between(15,45)) & (bip["launch_speed"]>=90)].copy()
 b["ev_bin"] = pd.cut(b["launch_speed"], [90,95,100,105,110,130])
 b["la_bin"] = pd.cut(b["launch_angle"], [15,22,29,36,45])
 b["is_col"] = b["home_team"].eq("COL")
-piv = b.pivot_table(index=["ev_bin","la_bin"], columns="is_col", values=(b["events"]=="home_run").rename("hr"),
+b["hr"] = b["events"].eq("home_run")
+piv = b.pivot_table(index=["ev_bin","la_bin"], columns="is_col", values="hr",
                     aggfunc="mean", observed=True)
 cnt = b.pivot_table(index=["ev_bin","la_bin"], columns="is_col", values="launch_speed", aggfunc="size", observed=True)
 out = (piv*100).round(1); out.columns=["他球場HR%","COL HR%"]

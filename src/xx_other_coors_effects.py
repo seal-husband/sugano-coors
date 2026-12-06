@@ -1,3 +1,9 @@
+"""(A)(B)(C) クアーズのその他の効果。
+
+注意: (C) 投手の疲労は誤りがあり、ここで止まる。pitch_number は打席内の球数なのに試合内の球数として
+使っているため、「40球以上投げた試合」の条件に当てはまる行がなく、集計が空になって KeyError になる。
+(C) は修正版の xx3_fatigue_fixed.py を使う。このファイルは (A)(B) の記録として残している。
+"""
 import sys
 sys.stdout.reconfigure(encoding="utf-8")
 import pandas as pd, numpy as np
@@ -46,6 +52,7 @@ for lab,t in [("Coors",deep[deep.coors]),("他29球場",deep[~deep.coors])]:
     tri=(t.events=="triple").sum()
     print(f"  [強い打球限定] {lab}: n={len(t):,}  三塁打={tri}  率={100*tri/len(t):.3f}%")
 
+# (C) は誤り（pitch_number は打席内の球数）。修正版は xx3_fatigue_fixed.py。冒頭の注記を参照
 print("\n"+"="*100); print("(C) 投手の疲労: 球速はクアーズの方が試合後半で落ちやすいか"); print("="*100)
 p_=raw[raw.release_speed.notna()&raw.pitch_type.isin(["FF"])].copy()  # フォーシーム限定で比較(球種混入を避ける)
 p_=p_[p_.groupby(["pitcher","game_pk"])["pitch_number"].transform("max")>=40]  # ある程度長く投げた試合
